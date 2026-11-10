@@ -1,154 +1,146 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-	<Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-
-	<PropertyGroup>
-		<Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-		<Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-		<ProjectGuid>{5BCF4D25-E19B-BDC2-A902-FB66577979A0}</ProjectGuid>
-		<OutputType>Library</OutputType>
-		<RootNamespace>Xp.DvtReportWorkbookToolkit</RootNamespace>
-		<AssemblyName>Xp.DvtReportWorkbookToolkit</AssemblyName>
-		<TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-		<FileAlignment>512</FileAlignment>
-		<MyType>Windows</MyType>
-		<OptionStrict>Off</OptionStrict>
-		<OptionExplicit>On</OptionExplicit>
-		<OptionInfer>On</OptionInfer>
-		<Version>0.0.1</Version>
-		<PackageId>Xp.DvtReportWorkbookToolkit</PackageId>
-		<Authors>Abdul Wafiy Bin Abdul Rahim</Authors>
-		<Company>XP Power</Company>
-		<Description>Excel workbook operations and DVT report management toolkit.</Description>
-		<PackageTags>Excel;DVT;Workbook;Automation</PackageTags>
-		<NuGetPackageImportStamp></NuGetPackageImportStamp>
-	</PropertyGroup>
-
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugSymbols>true</DebugSymbols>
-		<DebugType>full</DebugType>
-		<DefineDebug>true</DefineDebug>
-		<DefineTrace>true</DefineTrace>
-		<OutputPath>bin\Debug\</OutputPath>
-		<DocumentationFile>bin\Debug\Xp.DvtReportWorkbookToolkit.xml</DocumentationFile>
-		<NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
-	</PropertyGroup>
-
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>pdbonly</DebugType>
-		<DefineDebug>false</DefineDebug>
-		<DefineTrace>true</DefineTrace>
-		<Optimize>true</Optimize>
-		<OutputPath>bin\Release\</OutputPath>
-		<DocumentationFile>bin\Release\Xp.DvtReportWorkbookToolkit.xml</DocumentationFile>
-		<NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
-	</PropertyGroup>
-
-	<!-- Framework and NuGet package references -->
-	<ItemGroup>
-		<Reference Include="Microsoft.CSharp" />
-		<Reference Include="Microsoft.Office.Interop.Excel, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
-			<HintPath>..\packages\Microsoft.Office.Interop.Excel.16.0.18925.20022\lib\net40\Microsoft.Office.Interop.Excel.dll</HintPath>
-			<EmbedInteropTypes>True</EmbedInteropTypes>
-		</Reference>
-		<Reference Include="Microsoft.Vbe.Interop, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
-			<HintPath>..\packages\ExcelDna.Interop.16.0.0\lib\net452\Microsoft.Vbe.Interop.dll</HintPath>
-			<EmbedInteropTypes>True</EmbedInteropTypes>
-		</Reference>
-		<Reference Include="office, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
-			<HintPath>..\packages\ExcelDna.Interop.16.0.0\lib\net452\office.dll</HintPath>
-			<EmbedInteropTypes>True</EmbedInteropTypes>
-		</Reference>
-		<Reference Include="System" />
-		<Reference Include="System.Core" />
-		<Reference Include="System.Data" />
-		<Reference Include="System.Xml" />
-		<Reference Include="System.Xml.Linq" />
-	</ItemGroup>
-
-	<!-- VB.NET global imports -->
-	<ItemGroup>
-		<Import Include="Microsoft.VisualBasic" />
-		<Import Include="System" />
-		<Import Include="System.Collections" />
-		<Import Include="System.Collections.Generic" />
-		<Import Include="System.Data" />
-		<Import Include="System.Diagnostics" />
-		<Import Include="System.Linq" />
-		<Import Include="System.Xml.Linq" />
-	</ItemGroup>
-
-	<!-- Source files -->
-	<ItemGroup>
-		<Compile Include="Interop\ExcelInteropHelper.vb" />
-		<Compile Include="Interop\ExcelWorkbookSession.vb" />
-		<Compile Include="Models\SheetNameParsingInfo.vb" />
-		<Compile Include="Operations\Workbook\ExcelWorkbookCreator.vb" />
-		<Compile Include="Operations\Workbook\ExcelWorkbookMerger.vb" />
-		<Compile Include="Operations\Workbook\ExcelWorkbookSorter.vb" />
-		<Compile Include="Operations\Worksheets\ExcelWorksheetAdderCoverPage.vb" />
-		<Compile Include="Operations\Worksheets\ExcelWorksheetAdderSummaryPage.vb" />
-		<Compile Include="Operations\Worksheets\ExcelWorksheetMergerCoverPage.vb" />
-		<Compile Include="Operations\Worksheets\ExcelWorksheetMergerReport.vb" />
-		<Compile Include="Operations\Worksheets\ExcelWorksheetMergerSummaryPage.vb" />
-		<Compile Include="Sorting\FunctionalTestSequence.vb" />
-		<Compile Include="Sorting\HeaderSequence.vb" />
-		<Compile Include="Sorting\TemperatureSequence.vb" />
-		<Compile Include="Sorting\VoltageOutputSequence.vb" />
-		<Compile Include="Sorting\VpsuSequence.vb" />
-		<Compile Include="Utilities\ExcelSummaryReferenceRepairer.vb" />
-		<Compile Include="Utilities\ExcelWorksheetHeaderInserter.vb" />
-		<Compile Include="Utilities\ExcelWorksheetHelper.vb" />
-		<Compile Include="ExcelTemplate.vb" />
-		<Compile Include="My Project\AssemblyInfo.vb" />
-		<Compile Include="My Project\Application.Designer.vb">
-			<AutoGen>True</AutoGen>
-			<DependentUpon>Application.myapp</DependentUpon>
-			<DesignTime>True</DesignTime>
-		</Compile>
-		<Compile Include="My Project\Resources.Designer.vb">
-			<AutoGen>True</AutoGen>
-			<DesignTime>True</DesignTime>
-			<DependentUpon>Resources.resx</DependentUpon>
-		</Compile>
-		<Compile Include="My Project\Settings.Designer.vb">
-			<AutoGen>True</AutoGen>
-			<DependentUpon>Settings.settings</DependentUpon>
-			<DesignTimeSharedInput>True</DesignTimeSharedInput>
-		</Compile>
-	</ItemGroup>
-
-	<!-- Embedded resources -->
-	<ItemGroup>
-		<EmbeddedResource Include="Resources\DvtReportTemplate.xltx">
-			<LogicalName>Xp.DvtReportWorkbookToolkit.Resources.DvtReportTemplate.xltx</LogicalName>
-		</EmbeddedResource>
-		<EmbeddedResource Include="My Project\Resources.resx">
-			<Generator>VbMyResourcesResXFileCodeGenerator</Generator>
-			<LastGenOutput>Resources.Designer.vb</LastGenOutput>
-			<CustomToolNamespace>My.Resources</CustomToolNamespace>
-		</EmbeddedResource>
-	</ItemGroup>
-
-	<!-- Project settings -->
-	<ItemGroup>
-		<None Include="My Project\Application.myapp">
-			<Generator>MyApplicationCodeGenerator</Generator>
-			<LastGenOutput>Application.Designer.vb</LastGenOutput>
-		</None>
-		<None Include="My Project\Settings.settings">
-			<Generator>SettingsSingleFileGenerator</Generator>
-			<LastGenOutput>Settings.Designer.vb</LastGenOutput>
-		</None>
-		<None Include="packages.config" />
-	</ItemGroup>
-
-	<Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
-	<Import Project="..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets" Condition="Exists('..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets')" />
-
-	<Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-		<PropertyGroup>
-			<ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-		</PropertyGroup>
-		<Error Condition="!Exists('..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets'))" />
-	</Target>
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5BCF4D25-E19B-BDC2-A902-FB66577979A0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Xp.DvtReportWorkbookToolkit</RootNamespace>
+    <AssemblyName>Xp.DvtReportWorkbookToolkit</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <OptionStrict>Off</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <Version>0.0.2</Version>
+    <PackageId>Xp.DvtReportWorkbookToolkit</PackageId>
+    <Authors>Abdul Wafiy Bin Abdul Rahim (XP Power)</Authors>
+    <Company>XP Power</Company>
+    <Description>Excel workbook operations and DVT report management toolkit.</Description>
+    <PackageTags>Excel;DVT;Workbook;Automation</PackageTags>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>bin\Debug\Xp.DvtReportWorkbookToolkit.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>bin\Release\Xp.DvtReportWorkbookToolkit.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <!-- Framework and NuGet package references -->
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.16.0.18925.20022\lib\net40\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Vbe.Interop, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDna.Interop.16.0.0\lib\net452\Microsoft.Vbe.Interop.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="office, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDna.Interop.16.0.0\lib\net452\office.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <!-- VB.NET global imports -->
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <!-- Source files -->
+  <ItemGroup>
+    <Compile Include="Interop\ExcelInteropHelper.vb" />
+    <Compile Include="Interop\ExcelWorkbookSession.vb" />
+    <Compile Include="Models\SheetNameParsingInfo.vb" />
+    <Compile Include="Operations\Workbook\ExcelWorkbookCreator.vb" />
+    <Compile Include="Operations\Workbook\ExcelWorkbookMerger.vb" />
+    <Compile Include="Operations\Workbook\ExcelWorkbookSorter.vb" />
+    <Compile Include="Operations\Worksheets\ExcelWorksheetAdderCoverPage.vb" />
+    <Compile Include="Operations\Worksheets\ExcelWorksheetAdderSummaryPage.vb" />
+    <Compile Include="Operations\Worksheets\ExcelWorksheetMergerCoverPage.vb" />
+    <Compile Include="Operations\Worksheets\ExcelWorksheetMergerReport.vb" />
+    <Compile Include="Operations\Worksheets\ExcelWorksheetMergerSummaryPage.vb" />
+    <Compile Include="Sorting\FunctionalTestSequence.vb" />
+    <Compile Include="Sorting\HeaderSequence.vb" />
+    <Compile Include="Sorting\TemperatureSequence.vb" />
+    <Compile Include="Sorting\VoltageOutputSequence.vb" />
+    <Compile Include="Sorting\VpsuSequence.vb" />
+    <Compile Include="Utilities\ExcelSummaryReferenceRepairer.vb" />
+    <Compile Include="Utilities\ExcelWorksheetHeaderInserter.vb" />
+    <Compile Include="Utilities\ExcelWorksheetHelper.vb" />
+    <Compile Include="ExcelTemplate.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <!-- Embedded resources -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\DvtReportTemplate.xltx">
+      <LogicalName>Xp.DvtReportWorkbookToolkit.Resources.DvtReportTemplate.xltx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+    </EmbeddedResource>
+  </ItemGroup>
+  <!-- Project settings -->
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Xp.DvtReportWorkbookToolkit.nuspec" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets" Condition="Exists('..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\ExcelDna.Interop.16.0.0\build\ExcelDna.Interop.targets'))" />
+  </Target>
 </Project>

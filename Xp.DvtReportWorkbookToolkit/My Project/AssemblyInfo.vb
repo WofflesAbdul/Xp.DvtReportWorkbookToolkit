@@ -13,5 +13,5 @@ Imports System.Runtime.InteropServices
 
 <Assembly: Guid("501c4476-28c1-48e2-9d7c-34c682c31d4f")>
 
-<Assembly: AssemblyVersion("0.0.1.0")>
-<Assembly: AssemblyFileVersion("0.0.1.0")>
+<Assembly: AssemblyVersion("0.0.2.0")>
+<Assembly: AssemblyFileVersion("0.0.2.0")>
