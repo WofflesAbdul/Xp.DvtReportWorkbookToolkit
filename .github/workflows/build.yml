@@ -1,0 +1,30 @@
+name: Build Toolkit
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build .NET Framework 4.8
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Toolkit
+        run: msbuild Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.vbproj /p:Configuration=Release /p:Platform=AnyCPU
+
+      - name: Build Console Tester
+        run: msbuild Xp.DvtReportWorkbookToolkit.Tests/Xp.DvtReportWorkbookToolkit.Tests.vbproj /p:Configuration=Release /p:Platform=AnyCPU
