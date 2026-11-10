@@ -23,8 +23,14 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Restore NuGet Packages
-        run: msbuild Xp.DvtReportWorkbookToolkit.slnx /t:Restore
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore Toolkit Packages
+        run: nuget restore Xp.DvtReportWorkbookToolkit/packages.config -PackagesDirectory packages
+
+      - name: Restore Console Tester Packages
+        run: nuget restore Xp.DvtReportWorkbookToolkit.Tests/packages.config -PackagesDirectory packages
 
       - name: Build Toolkit
         run: msbuild Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.vbproj /p:Configuration=Release /p:Platform=AnyCPU /t:Rebuild
