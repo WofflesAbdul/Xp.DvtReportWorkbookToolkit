@@ -1,3 +1,4 @@
+
 name: Build Toolkit
 
 on:
@@ -22,6 +23,9 @@ jobs:
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet Packages
+        run: nuget restore Xp.DvtReportWorkbookToolkit.sln
 
       - name: Build Toolkit
         run: msbuild Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.vbproj /p:Configuration=Release /p:Platform=AnyCPU
