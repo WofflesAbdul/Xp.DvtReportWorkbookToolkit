@@ -1,0 +1,53 @@
+name: Publish NuGet Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build and Publish NuGet Package
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore Toolkit Packages
+        run: nuget restore Xp.DvtReportWorkbookToolkit/packages.config -PackagesDirectory packages
+
+      - name: Restore Console Tester Packages
+        run: nuget restore Xp.DvtReportWorkbookToolkit.Tests/packages.config -PackagesDirectory packages
+
+      - name: Build Toolkit
+        run: msbuild Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.vbproj /p:Configuration=Release /p:Platform=AnyCPU /t:Rebuild
+
+      - name: Build Console Tester
+        run: msbuild Xp.DvtReportWorkbookToolkit.Tests/Xp.DvtReportWorkbookToolkit.Tests.vbproj /p:Configuration=Release /p:Platform=AnyCPU /t:Rebuild
+
+      - name: Pack NuGet Package
+        run: nuget pack Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.nuspec -BasePath Xp.DvtReportWorkbookToolkit -OutputDirectory artifacts
+
+      - name: NuGet Login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish NuGet Package
+        run: dotnet nuget push artifacts/Xp.DvtReportWorkbookToolkit.0.0.2.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
