@@ -1,6 +1,4 @@
-﻿Imports System.IO
-Imports System.Windows.Forms
-Imports Xp.DvtReportWorkbookToolkit
+﻿Imports System.Windows.Forms
 
 Public NotInheritable Class ExcelWorksheetAdderCoverPageTests
 
@@ -20,12 +18,6 @@ Public NotInheritable Class ExcelWorksheetAdderCoverPageTests
             baseFile = dialog.FileName
         End Using
 
-        Dim templateFile As String = Path.Combine(
-            Path.GetTempPath(),
-            "DvtReportTemplate.xltx")
-
-        ExcelTemplate.ExportTemplate(templateFile)
-
         Dim adder As New ExcelWorksheetAdderCoverPage()
 
         Dim reportProgress As Action(Of Integer) =
@@ -38,7 +30,7 @@ Public NotInheritable Class ExcelWorksheetAdderCoverPageTests
                 Console.WriteLine(value)
             End Sub
 
-        adder.AddCoverPage(baseFile, templateFile, reportProgress, reportStatus)
+        adder.AddCoverPage(baseFile, reportProgress, reportStatus)
 
         Console.WriteLine("Cover Page added successfully.")
     End Sub

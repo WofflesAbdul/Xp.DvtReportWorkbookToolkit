@@ -1,5 +1,4 @@
-﻿
-Imports System.IO
+﻿Imports System.IO
 Imports System.Reflection
 
 ''' <summary>
@@ -8,9 +7,6 @@ Imports System.Reflection
 Public NotInheritable Class ExcelTemplate
 
     Private Const TemplateResourceName As String = "Xp.DvtReportWorkbookToolkit.Resources.DvtReportTemplate.xltx"
-
-    Private Sub New()
-    End Sub
 
     ''' <summary>
     ''' Exports the embedded DVT report template to the specified destination.
@@ -23,9 +19,7 @@ Public NotInheritable Class ExcelTemplate
 
         Using resourceStream As Stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(TemplateResourceName)
             If resourceStream Is Nothing Then
-                Throw New FileNotFoundException(
-                    "The embedded DVT report template could not be found.",
-                    TemplateResourceName)
+                Throw New FileNotFoundException("The embedded DVT report template could not be found.", TemplateResourceName)
             End If
 
             Using destinationStream As New FileStream(destinationPath, FileMode.Create, FileAccess.Write)
