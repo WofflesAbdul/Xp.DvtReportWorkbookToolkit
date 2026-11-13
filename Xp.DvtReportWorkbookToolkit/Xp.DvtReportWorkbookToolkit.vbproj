@@ -13,7 +13,7 @@
     <OptionStrict>Off</OptionStrict>
     <OptionExplicit>On</OptionExplicit>
     <OptionInfer>On</OptionInfer>
-    <Version>0.0.3</Version>
+    <Version>0.0.4</Version>
     <PackageId>Xp.DvtReportWorkbookToolkit</PackageId>
     <Authors>Abdul Wafiy Bin Abdul Rahim (XP Power)</Authors>
     <Company>XP Power</Company>
