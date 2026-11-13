@@ -1,3 +1,4 @@
+
 import json
 import os
 import re
@@ -11,7 +12,9 @@ VERSION_LABELS = {
     "version:major",
 }
 
-VERSION_PATTERN = re.compile(r"^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+VERSION_PATTERN = re.compile(
+    r"^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
+)
 
 
 def run_git(*arguments):
@@ -80,25 +83,54 @@ def main():
         event = json.load(event_file)
 
     label = get_version_label(event)
-    latest_version = get_latest_version()
-    next_version = increment_version(latest_version, label)
 
-    tag = "v{}.{}.{}".format(*next_version)
+    tags_at_head = run_git("tag", "--points-at", "HEAD").splitlines()
+    release_tags_at_head = [
+        tag for tag in tags_at_head
+        if VERSION_PATTERN.fullmatch(tag)
+    ]
 
-    existing_tags = run_git("tag", "--list", tag)
+    if len(release_tags_at_head) > 1:
+        raise ValueError("Multiple release tags already point at HEAD.")
 
-    if existing_tags:
-        raise ValueError(f"Release tag already exists: {tag}")
+    if release_tags_at_head:
+        tag = release_tags_at_head[0]
+        version = tuple(
+            map(int, VERSION_PATTERN.fullmatch(tag).groups())
+        )
+        print(f"Reusing existing release tag: {tag}")
+    else:
+        latest_version = get_latest_version()
+        version = increment_version(latest_version, label)
+        tag = "v{}.{}.{}".format(*version)
 
-    run_git("config", "user.name", "github-actions[bot]")
-    run_git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+        if run_git("tag", "--list", tag):
+            raise ValueError(f"Release tag already exists: {tag}")
 
-    run_git("tag", "-a", tag, "-m", f"Release {tag}")
-    run_git("push", "origin", tag)
+        run_git("config", "user.name", "github-actions[bot]")
+        run_git(
+            "config",
+            "user.email",
+            "41898282+github-actions[bot]@users.noreply.github.com",
+        )
 
-    print(f"Latest version: v{'.'.join(map(str, latest_version))}")
+        run_git("tag", "-a", tag, "-m", f"Release {tag}")
+        run_git("push", "origin", tag)
+
+        print(f"Created release tag: {tag}")
+
+    output_path = os.environ.get("GITHUB_OUTPUT")
+
+    if not output_path:
+        raise ValueError("GITHUB_OUTPUT is not available.")
+
+    package_version = ".".join(map(str, version))
+
+    with open(output_path, "a", encoding="utf-8") as output_file:
+        output_file.write(f"version={package_version}\n")
+
     print(f"Version label: {label}")
-    print(f"Created release tag: {tag}")
+    print(f"Package version: {package_version}")
 
 
 if __name__ == "__main__":

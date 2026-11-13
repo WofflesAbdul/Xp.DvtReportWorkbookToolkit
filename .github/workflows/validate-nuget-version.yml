@@ -1,3 +1,4 @@
+
 name: Validate PR Version Label
 
 on:
@@ -30,5 +31,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate PR version label
+      - name: Validate Release Script Syntax
+        run: python -m py_compile .github/scripts/create_release_tag.py
+
+      - name: Validate PR Version Label
         run: python .github/scripts/validate_pr_version_label.py

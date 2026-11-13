@@ -1,3 +1,4 @@
+
 name: Create Release Tag
 
 on:
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  actions: write
 
 jobs:
   create-release-tag:
@@ -33,3 +35,17 @@ jobs:
         env:
           GITHUB_EVENT_PATH: ${{ github.event_path }}
         run: python .github/scripts/create_release_tag.py
+
+      - name: Trigger NuGet Publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(git tag --points-at HEAD | grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' | head -n 1)
+
+          if [ -z "$TAG" ]; then
+            echo "No release tag found at HEAD."
+            exit 1
+          fi
+
+          echo "Triggering NuGet publishing for $TAG"
+          gh workflow run publish.yml --ref "$TAG"

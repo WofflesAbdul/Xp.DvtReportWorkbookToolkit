@@ -1,9 +1,11 @@
+
 name: Publish NuGet Package
 
 on:
   push:
     tags:
       - 'v*'
+
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Determine Package Version
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+
+          if ($tag -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+              throw "Invalid release tag: $tag"
+          }
+
+          $version = $tag.Substring(1)
+          "PACKAGE_VERSION=$version" >> $env:GITHUB_ENV
+
+          Write-Host "Release tag: $tag"
+          Write-Host "Package version: $version"
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
@@ -41,7 +58,9 @@ jobs:
         run: msbuild Xp.DvtReportWorkbookToolkit.Tests/Xp.DvtReportWorkbookToolkit.Tests.vbproj /p:Configuration=Release /p:Platform=AnyCPU /t:Rebuild
 
       - name: Pack NuGet Package
-        run: nuget pack Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.nuspec -BasePath Xp.DvtReportWorkbookToolkit -OutputDirectory artifacts
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          nuget pack Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.nuspec -BasePath Xp.DvtReportWorkbookToolkit -OutputDirectory artifacts -Version $env:PACKAGE_VERSION
 
       - name: NuGet Login (OIDC)
         uses: NuGet/login@v1
@@ -50,4 +69,4 @@ jobs:
           user: ${{ secrets.NUGET_USER }}
 
       - name: Publish NuGet Package
-        run: dotnet nuget push artifacts/Xp.DvtReportWorkbookToolkit.0.0.2.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "artifacts/Xp.DvtReportWorkbookToolkit.$env:PACKAGE_VERSION.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
