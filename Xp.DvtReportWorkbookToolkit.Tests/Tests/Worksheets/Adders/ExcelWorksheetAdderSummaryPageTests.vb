@@ -1,5 +1,4 @@
-﻿Imports System.IO
-Imports System.Windows.Forms
+﻿Imports System.Windows.Forms
 
 Public NotInheritable Class ExcelWorksheetAdderSummaryPageTests
 
@@ -19,12 +18,6 @@ Public NotInheritable Class ExcelWorksheetAdderSummaryPageTests
             baseFile = dialog.FileName
         End Using
 
-        Dim templateFile As String = Path.Combine(
-            Path.GetTempPath(),
-            "DvtReportTemplate.xltx")
-
-        ExcelTemplate.ExportTemplate(templateFile)
-
         Dim adder As New ExcelWorksheetAdderSummaryPage()
 
         Dim reportProgress As Action(Of Integer) =
@@ -37,7 +30,7 @@ Public NotInheritable Class ExcelWorksheetAdderSummaryPageTests
                 Console.WriteLine(value)
             End Sub
 
-        adder.AddSummaryPage(baseFile, templateFile, reportProgress, reportStatus)
+        adder.AddSummaryPage(baseFile, reportProgress, reportStatus)
 
         Console.WriteLine("Summary Page added successfully.")
     End Sub
