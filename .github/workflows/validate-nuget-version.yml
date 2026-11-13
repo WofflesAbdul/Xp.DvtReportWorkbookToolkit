@@ -1,28 +1,38 @@
-name: Validate NuGet Version
+
+name: Validate PR Version Label
 
 on:
   pull_request:
     branches:
       - master
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - labeled
+      - unlabeled
+      - ready_for_review
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
-  validate-version:
-    name: Validate Package Version
+  validate-version-label:
+    name: Validate Version Label
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Validate NuGet version
-        run: python .github/scripts/validate_nuget_version.py
+      - name: Validate Release Script Syntax
+        run: python -m py_compile .github/scripts/create_release_tag.py
+
+      - name: Validate PR Version Label
+        run: python .github/scripts/validate_pr_version_label.py
