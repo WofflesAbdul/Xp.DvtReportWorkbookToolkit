@@ -1,0 +1,49 @@
+
+name: Create Release Tag
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  create-release-tag:
+    name: Create Release Tag
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate NuGet version
+        run: python .github/scripts/validate_nuget_version.py
+
+      - name: Create release tag
+        shell: bash
+        run: |
+          PROJECT_VERSION=$(python -c "import xml.etree.ElementTree as ET; root=ET.parse('Xp.DvtReportWorkbookToolkit/Xp.DvtReportWorkbookToolkit.vbproj').getroot(); print(next(e.text.strip() for e in root.iter() if e.tag.split('}')[-1] == 'Version'))")
+
+          TAG="v$PROJECT_VERSION"
+
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            echo "Tag $TAG already exists."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+
+          echo "Successfully created release tag $TAG"
