@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
-  <metadata>
-    <id>Xp.DvtReportWorkbookToolkit</id>
-    <version>0.0.5</version>
-    <title>Xp.DvtReportWorkbookToolkit</title>
-    <authors>Abdul Wafiy Bin Abdul Rahim (XP Power)</authors>
-    <description>Excel workbook operations and DVT report management toolkit.</description>
-    <copyright>Copyright © 2026 Abdul Wafiy Bin Abdul Rahim</copyright>
-    <tags>Excel DVT Workbook Automation</tags>
-    <dependencies>
-      <group targetFramework=".NETFramework4.8">
-        <dependency id="Microsoft.Office.Interop.Excel" version="16.0.18925.20022" />
-      </group>
-    </dependencies>
-  </metadata>
-  <files>
-    <file src="bin\Release\Xp.DvtReportWorkbookToolkit.dll" target="lib\net48" />
-    <file src="bin\Release\Xp.DvtReportWorkbookToolkit.xml" target="lib\net48" />
-  </files>
+	<metadata>
+		<id>Xp.DvtReportWorkbookToolkit</id>
+		<version>0.0.5</version>
+		<title>Xp.DvtReportWorkbookToolkit</title>
+		<authors>Abdul Wafiy Bin Abdul Rahim (XP Power)</authors>
+		<description>Excel workbook operations and DVT report management toolkit.</description>
+		<copyright>Copyright (c) 2026 Abdul Wafiy Bin Abdul Rahim</copyright>
+		<tags>Excel DVT Workbook Automation</tags>
+		<dependencies>
+			<group targetFramework=".NETFramework4.8" />
+		</dependencies>
+	</metadata>
+	<files>
+		<file src="bin\Release\Xp.DvtReportWorkbookToolkit.dll" target="lib\net48" />
+		<file src="bin\Release\Xp.DvtReportWorkbookToolkit.xml" target="lib\net48" />
+	</files>
 </package>
