@@ -10,7 +10,6 @@
     <tags>Excel DVT Workbook Automation</tags>
     <dependencies>
       <group targetFramework=".NETFramework4.8">
-        <dependency id="ExcelDna.Interop" version="16.0.0" />
         <dependency id="Microsoft.Office.Interop.Excel" version="16.0.18925.20022" />
       </group>
     </dependencies>
