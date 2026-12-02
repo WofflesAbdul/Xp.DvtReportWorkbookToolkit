@@ -1,21 +1,29 @@
-﻿Imports System.Text.RegularExpressions
+﻿
+Imports System.Text.RegularExpressions
 
+''' <summary>
+''' Converts worksheet suffixes containing VPSU percentages into sortable indices.
+''' </summary>
 Public Module VpsuSequence
+
     ''' <summary>
-    ''' Returns a sortable index for a Vpsu suffix.
-    ''' Higher percentages are prioritized.
+    ''' Returns a sortable index for a VPSU percentage.
+    ''' Prioritizes 100%, followed by higher percentages in ascending order,
+    ''' then lower percentages in descending order.
     ''' </summary>
+    ''' <param name="suffix">The part of the worksheet name after the base test name.</param>
+    ''' <returns>An integer index; smaller values have higher priority.</returns>
     Public Function GetVpsuIndex(suffix As String) As Integer
         If String.IsNullOrWhiteSpace(suffix) Then Return Integer.MaxValue
 
-        Dim match As Match = Regex.Match(suffix, "Vpsu\s*=\s*(\d+)%", RegexOptions.IgnoreCase)
-        If match.Success Then
-            ' Descending order: 110% -> 0, 80% -> 30 etc.
-            Return 110 - Integer.Parse(match.Groups(1).Value)
-        End If
+        Dim match As Match = Regex.Match(suffix, "(\d+)%V\b", RegexOptions.IgnoreCase)
+        If Not match.Success Then Return Integer.MaxValue
 
-        ' If not a Vpsu suffix, push to the end
-        Return Integer.MaxValue
+        Dim percentage As Integer = Integer.Parse(match.Groups(1).Value)
+
+        If percentage >= 100 Then Return percentage - 100
+
+        Return 100 + (100 - percentage)
     End Function
-End Module
 
+End Module
